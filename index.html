@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#122739" />
+    <title>Kajkaos – Containerhamnen</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="world" aria-label="Containerhamnen"></canvas>
+      <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="clock" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <circle cx="12" cy="14" r="8" />
+              <path d="M10 2h4M12 3v2M19 7l1.5-1.5M12 10v4l2.5 1.5" />
+            </g>
+          </symbol>
+          <symbol id="star" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="2.3"
+              d="M12 2l3.2 6.4 7 1-5.1 5 .9 7-6-3.3-6 3.3 1-7-5-5 7-1z"
+            />
+          </symbol>
+          <symbol id="board" viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              d="M8 5H4v17h16V5h-4M9 3h6v4H9zM8 12h8M8 16h6"
+            />
+          </symbol>
+          <symbol id="speaker" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z" />
+            <path
+              d="M15 8q4 4 0 8m3-11q7 7 0 14"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="2.3"
+              stroke-linecap="round"
+            />
+          </symbol>
+          <symbol id="mute" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z" />
+            <path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+          </symbol>
+          <symbol id="pause" viewBox="0 0 24 24">
+            <g fill="currentColor">
+              <rect x="5" y="4" width="5.3" height="16" rx="1.3" />
+              <rect x="14" y="4" width="5.3" height="16" rx="1.3" />
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+      <div id="brand" data-title="KAJKAOS">KAJ<span>KAOS</span></div>
+      <section id="manifest" class="panel">
+        <header>
+          <svg><use href="#board" /></svg> MANIFEST <strong id="count"></strong>
+        </header>
+        <div id="list"></div>
+      </section>
+      <section id="stats" class="panel">
+        <div>
+          <svg><use href="#clock" /></svg><span id="time">02:00</span>
+        </div>
+        <i></i>
+        <div>
+          <svg><use href="#star" /></svg><span id="points">0</span>
+        </div>
+      </section>
+      <nav>
+        <button class="panel" id="sound" aria-label="Stäng av ljud">
+          <svg><use href="#speaker" /></svg></button
+        ><button class="panel" id="help" aria-label="Så spelar du">?</button
+        ><button class="panel" id="stop" aria-label="Pausa">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </nav>
+      <div id="marker">
+        <svg viewBox="0 0 40 27">
+          <path stroke="#142137" stroke-width="4" stroke-linejoin="round" fill="#ffca27" d="M3 4H37L20 23Z" />
+        </svg>
+      </div>
+      <div id="hint"></div>
+      <div id="toast" role="status"></div>
+      <div id="controls" class="panel">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Kör</div>
+        <b></b>
+        <div><kbd>Mellanslag</kbd> Lyft / Släpp</div>
+        <b></b>
+        <div><kbd>Shift</kbd> Turbo</div>
+      </div>
+      <div id="touch">
+        <div id="pad"><span></span></div>
+        <button id="boost" class="panel">Turbo</button><button id="action">Lyft</button>
+      </div>
+      <div id="shade" hidden>
+        <section class="panel" role="dialog" aria-modal="true" aria-labelledby="headline">
+          <small id="eyebrow"></small>
+          <h1 id="headline"></h1>
+          <div id="info"></div>
+          <button id="resume" class="primary"></button><button id="again">Börja om skiftet</button>
+        </section>
+      </div>
+      <div id="loading">Startar hamnen…</div>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
